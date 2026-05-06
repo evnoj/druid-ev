@@ -65,6 +65,20 @@ def upload(filename):
         time.sleep(0.3)
         click.echo(crow.read(1000000))
 
+@cli.command(short_help="Execute Lua code on crow")
+@click.argument("lua")
+def exec(lua):
+    """
+    Execute Lua code on crow.
+    LUA is the Lua code to execute.
+    """
+    with Crow() as crow:
+        crow.connect()
+        crow.writeline(lua)
+        click.echo(crow.read(1000000))
+        time.sleep(0.3)
+        click.echo(crow.read(1000000))
+
 @cli.command(short_help="Update crow firmware")
 def firmware():
     """ Update crow firmware
