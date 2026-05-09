@@ -16,11 +16,13 @@ from druid import pydfu
 
 @click.group(invoke_without_command=True)
 @click.pass_context
+@click.option("--log", "log", is_flag=True, default=False,
+              help="Write debug logs to druid.log in the current directory.")
 @click.version_option(__version__)
-def cli(ctx):
+def cli(ctx, log):
     """ Terminal interface for crow """
     if ctx.invoked_subcommand is None:
-        ctx.invoke(repl)
+        ctx.invoke(repl, log=log)
 
 @cli.command(short_help="Download a file from crow")
 def download():
@@ -165,6 +167,8 @@ def clearscript():
 @click.argument("filename", type=click.Path(exists=True), required=False)
 @click.option("--theme/--no-theme", default=True, show_default=True,
               help="Whether to use the internal color theme.")
-def repl(filename, theme):
+@click.option("--log", "log", is_flag=True, default=False,
+              help="Write debug logs to druid.log in the current directory.")
+def repl(filename, theme, log):
     """ Start interactive terminal """
-    druid_repl.main(filename, theme)
+    druid_repl.main(filename, theme, log)

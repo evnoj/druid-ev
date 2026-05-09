@@ -394,11 +394,16 @@ log_config = {
     },
 }
 
-def main(script=None, use_theme=True):
-    try:
-        logging.config.dictConfig(log_config)
-    except ValueError:
-        print('could not configure file logging (insufficient permissions?)')
+def main(script=None, use_theme=True, enable_log_file=False):
+    if enable_log_file:
+        try:
+            logging.config.dictConfig(log_config)
+        except ValueError:
+            print('could not configure file logging (insufficient permissions?)')
+    else:
+        # Suppress the root logger's lastResort handler so error logs from
+        # druid.crow / druid.repl don't leak to stderr and corrupt the TUI.
+        logging.getLogger().addHandler(logging.NullHandler())
 
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)
